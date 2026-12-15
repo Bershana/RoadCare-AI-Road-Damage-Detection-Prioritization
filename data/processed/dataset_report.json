@@ -1,0 +1,79 @@
+{
+  "dataset": "RDD2022 (4-class CRDDC'2022 taxonomy)",
+  "source_citation": "Arya et al. (2022), arXiv:2209.08538",
+  "license": "CC BY-SA 4.0",
+  "seed": 42,
+  "preserve_existing_splits": true,
+  "total_raw_images_scanned": 300,
+  "total_valid_unique_images": 300,
+  "skipped_or_filtered": {},
+  "leakage_check_passed": true,
+  "splits": {
+    "train": {
+      "num_images": 180,
+      "empty_clean_images": 39,
+      "damaged_images": 141,
+      "num_boxes": 364,
+      "class_distribution": {
+        "longitudinal_crack": 191,
+        "transverse_crack": 75,
+        "alligator_crack": 58,
+        "pothole": 40
+      },
+      "country_distribution": {
+        "China": 40,
+        "India": 40,
+        "Japan": 40,
+        "Norway": 32,
+        "United States": 28
+      }
+    },
+    "val": {
+      "num_images": 60,
+      "empty_clean_images": 13,
+      "damaged_images": 47,
+      "num_boxes": 116,
+      "class_distribution": {
+        "longitudinal_crack": 49,
+        "transverse_crack": 33,
+        "alligator_crack": 27,
+        "pothole": 7
+      },
+      "country_distribution": {
+        "China": 15,
+        "Czech Republic": 9,
+        "India": 10,
+        "Japan": 10,
+        "Norway": 8,
+        "United States": 8
+      }
+    },
+    "test": {
+      "num_images": 60,
+      "empty_clean_images": 13,
+      "damaged_images": 47,
+      "num_boxes": 129,
+      "class_distribution": {
+        "longitudinal_crack": 77,
+        "transverse_crack": 25,
+        "alligator_crack": 16,
+        "pothole": 11
+      },
+      "country_distribution": {
+        "China": 15,
+        "Czech Republic": 9,
+        "India": 10,
+        "Japan": 10,
+        "Norway": 8,
+        "United States": 8
+      }
+    }
+  },
+  "data_yaml": "/app/applet/data/processed/data.yaml",
+  "limitations": [
+    "RDD2022 official CRDDC'2022 test set (~9,035 images) has no public ground-truth labels; evaluation uses a held-out test split from the publicly labelled corpus.",
+    "Class distribution is naturally imbalanced toward longitudinal_crack (D00).",
+    "Camera viewpoints vary across countries (dashcam, smartphone, motorbike, drone), introducing domain shift.",
+    "Auxiliary RDD2022 labels (D01, D11, D43, D44, D50) are excluded under the standard 4-class CRDDC'2022 taxonomy."
+  ]
+}

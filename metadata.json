@@ -1,0 +1,6 @@
+{
+  "name": "RoadCare AI",
+  "description": "Deep-learning road damage detection and maintenance prioritization on RDD2022.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
