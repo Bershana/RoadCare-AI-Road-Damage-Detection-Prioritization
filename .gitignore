@@ -1,19 +1,29 @@
+# Node / Vite build & local virtualenvs
 node_modules/
 .venv/
-.pytest_cache/
-__pycache__/
-*.pyc
 build/
 dist/
 coverage/
-runs/
-data/raw/
-data/processed/images/train/
-data/processed/images/val/
-data/processed/labels/train/
-data/processed/labels/val/
-data/processed/labels/*.cache
-.DS_Store
+
+# Python caches & temporary logs
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
 *.log
+.DS_Store
+
+# Environment secrets
 .env*
 !.env.example
+
+# Training runs & raw/large processed image datasets (keep samples + JSON/PNG reports)
+runs/
+data/raw/
+data/processed/images/
+data/processed/labels/
+data/processed/*.cache
+
+# Large pretrained / intermediate checkpoints (keep active promoted checkpoint only)
+*.pt
+!artifacts/models/best.pt

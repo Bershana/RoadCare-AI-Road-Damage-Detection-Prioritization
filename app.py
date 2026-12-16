@@ -14,6 +14,7 @@ from pathlib import Path
 os.environ.setdefault("OMP_NUM_THREADS", "2")
 os.environ.setdefault("MKL_NUM_THREADS", "2")
 os.environ.setdefault("TORCH_NUM_THREADS", "2")
+os.environ.setdefault("YOLO_CONFIG_DIR", "/tmp/Ultralytics")
 
 import cv2
 import numpy as np
@@ -537,6 +538,7 @@ def main() -> None:
                     subprocess.run(
                         [sys.executable, str(PROJECT_ROOT / "scripts" / "download_rdd2022.py"), "--test-only", "--n-test", "60", "--seed", "42"],
                         check=True,
+                        env={**os.environ, "PYTHONPATH": str(SRC_DIR)},
                     )
             with st.spinner("Running real CPU inference across held-out test images..."):
                 run_benchmark(

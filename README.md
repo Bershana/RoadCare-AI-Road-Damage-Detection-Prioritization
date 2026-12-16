@@ -79,6 +79,11 @@ PYTHONPATH=src pytest tests/ -v
 PYTHONPATH=src streamlit run app.py --server.port=8501 --server.address=0.0.0.0 --server.enableWebsocketCompression=false
 ```
 
+### Streamlit Community Cloud (`share.streamlit.io`)
+1. Push the repository to GitHub (`.gitignore` excludes `node_modules/`, `runs/`, raw/processed image splits, and non-active `.pt` weights while keeping `app.py`, `src/`, `requirements.txt`, `packages.txt`, `data/samples/`, and `artifacts/models/best.pt`).
+2. Create a new app in Streamlit Community Cloud pointing to **`app.py`** and select **Python 3.11** in Advanced Settings.
+3. `packages.txt` installs `libgl1`, `libglib2.0-0`, and `libgomp1` for OpenCV/Ultralytics, and `requirements.txt` installs CPU-only PyTorch. *(Keep batch uploads small under Streamlit Cloud's `~1 GB` free RAM ceiling.)*
+
 ### Containerized CPU Deployment (`Dockerfile`)
 ```bash
 docker build -t roadcare-ai .
