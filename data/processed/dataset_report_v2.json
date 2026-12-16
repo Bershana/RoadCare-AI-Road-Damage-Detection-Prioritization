@@ -1,0 +1,213 @@
+{
+  "dataset": "RDD2022 (4-class CRDDC'2022 taxonomy)",
+  "source_citation": "Arya et al. (2022), arXiv:2209.08538",
+  "license": "CC BY-SA 4.0",
+  "seed": 42,
+  "preserve_existing_splits": true,
+  "dedup_hamming_threshold": 3,
+  "total_raw_images_scanned": 540,
+  "total_valid_unique_images": 539,
+  "skipped_or_filtered": {
+    "near_duplicate_dhash": 1
+  },
+  "leakage_check_passed": true,
+  "splits": {
+    "train": {
+      "num_images": 360,
+      "empty_clean_images": 81,
+      "damaged_images": 279,
+      "num_boxes": 661,
+      "mean_boxes_per_damaged_image": 2.37,
+      "imbalance_ratio_max_to_min": 8.16,
+      "class_distribution": {
+        "longitudinal_crack": 359,
+        "transverse_crack": 145,
+        "alligator_crack": 113,
+        "pothole": 44
+      },
+      "class_share_pct": {
+        "longitudinal_crack": 54.31,
+        "transverse_crack": 21.94,
+        "alligator_crack": 17.1,
+        "pothole": 6.66
+      },
+      "country_distribution": {
+        "China": 60,
+        "Czech Republic": 60,
+        "India": 60,
+        "Japan": 60,
+        "Norway": 60,
+        "United States": 60
+      },
+      "box_area_stats": {
+        "count": 661,
+        "min": 6.6e-05,
+        "p10": 0.001377,
+        "median": 0.014208,
+        "mean": 0.041821,
+        "p90": 0.109863,
+        "max": 0.828457,
+        "small_lt_1pct": 274,
+        "medium_1_to_5pct": 247,
+        "large_gt_5pct": 140
+      }
+    },
+    "val": {
+      "num_images": 90,
+      "empty_clean_images": 18,
+      "damaged_images": 72,
+      "num_boxes": 196,
+      "mean_boxes_per_damaged_image": 2.72,
+      "imbalance_ratio_max_to_min": 8.7,
+      "class_distribution": {
+        "longitudinal_crack": 87,
+        "transverse_crack": 60,
+        "alligator_crack": 39,
+        "pothole": 10
+      },
+      "class_share_pct": {
+        "longitudinal_crack": 44.39,
+        "transverse_crack": 30.61,
+        "alligator_crack": 19.9,
+        "pothole": 5.1
+      },
+      "country_distribution": {
+        "China": 15,
+        "Czech Republic": 15,
+        "India": 15,
+        "Japan": 15,
+        "Norway": 15,
+        "United States": 15
+      },
+      "box_area_stats": {
+        "count": 196,
+        "min": 7.3e-05,
+        "p10": 0.001004,
+        "median": 0.012296,
+        "mean": 0.037714,
+        "p90": 0.102719,
+        "max": 0.649121,
+        "small_lt_1pct": 88,
+        "medium_1_to_5pct": 71,
+        "large_gt_5pct": 37
+      }
+    },
+    "test": {
+      "num_images": 89,
+      "empty_clean_images": 18,
+      "damaged_images": 71,
+      "num_boxes": 198,
+      "mean_boxes_per_damaged_image": 2.79,
+      "imbalance_ratio_max_to_min": 7.93,
+      "class_distribution": {
+        "longitudinal_crack": 119,
+        "transverse_crack": 38,
+        "alligator_crack": 26,
+        "pothole": 15
+      },
+      "class_share_pct": {
+        "longitudinal_crack": 60.1,
+        "transverse_crack": 19.19,
+        "alligator_crack": 13.13,
+        "pothole": 7.58
+      },
+      "country_distribution": {
+        "China": 14,
+        "Czech Republic": 15,
+        "India": 15,
+        "Japan": 15,
+        "Norway": 15,
+        "United States": 15
+      },
+      "box_area_stats": {
+        "count": 198,
+        "min": 3.1e-05,
+        "p10": 0.000486,
+        "median": 0.009369,
+        "mean": 0.024292,
+        "p90": 0.065263,
+        "max": 0.435791,
+        "small_lt_1pct": 100,
+        "medium_1_to_5pct": 74,
+        "large_gt_5pct": 24
+      }
+    }
+  },
+  "box_area_by_class": {
+    "longitudinal_crack": {
+      "count": 565,
+      "min": 3.1e-05,
+      "p10": 0.000462,
+      "median": 0.009222,
+      "mean": 0.022137,
+      "p90": 0.058412,
+      "max": 0.338501,
+      "small_lt_1pct": 292,
+      "medium_1_to_5pct": 210,
+      "large_gt_5pct": 63
+    },
+    "transverse_crack": {
+      "count": 243,
+      "min": 0.000243,
+      "p10": 0.001837,
+      "median": 0.009445,
+      "mean": 0.019501,
+      "p90": 0.042802,
+      "max": 0.220272,
+      "small_lt_1pct": 122,
+      "medium_1_to_5pct": 102,
+      "large_gt_5pct": 19
+    },
+    "alligator_crack": {
+      "count": 178,
+      "min": 0.000508,
+      "p10": 0.007657,
+      "median": 0.050362,
+      "mean": 0.095756,
+      "p90": 0.206092,
+      "max": 0.828457,
+      "small_lt_1pct": 24,
+      "medium_1_to_5pct": 64,
+      "large_gt_5pct": 90
+    },
+    "pothole": {
+      "count": 69,
+      "min": 0.000844,
+      "p10": 0.002038,
+      "median": 0.030864,
+      "mean": 0.080507,
+      "p90": 0.209957,
+      "max": 0.608185,
+      "small_lt_1pct": 24,
+      "medium_1_to_5pct": 16,
+      "large_gt_5pct": 29
+    }
+  },
+  "train_oversampling_manifest": {
+    "manifest_path": "/tmp/rdd2022_stage2_processed/train_balanced.txt",
+    "unique_train_images": 360,
+    "manifest_entries": 513,
+    "oversampled_images": 117,
+    "max_repeat": 3,
+    "box_counts_before": {
+      "longitudinal_crack": 359,
+      "transverse_crack": 145,
+      "alligator_crack": 113,
+      "pothole": 44
+    },
+    "box_counts_after": {
+      "longitudinal_crack": 476,
+      "transverse_crack": 181,
+      "alligator_crack": 241,
+      "pothole": 132
+    }
+  },
+  "data_yaml": "/tmp/rdd2022_stage2_processed/data.yaml",
+  "limitations": [
+    "RDD2022 official CRDDC'2022 test set (~9,035 images) has no public ground-truth labels; evaluation uses a held-out test split from the publicly labelled corpus.",
+    "Class distribution is naturally imbalanced toward longitudinal_crack (D00) over pothole (D40).",
+    "Camera viewpoints vary across countries (dashcam, smartphone, motorbike, drone), introducing domain shift.",
+    "Auxiliary RDD2022 labels (D01, D11, D43, D44, D50) are excluded under the standard 4-class CRDDC'2022 taxonomy."
+  ],
+  "distribution_plot": "/tmp/rdd2022_stage2_processed/dataset_distributions.png"
+}

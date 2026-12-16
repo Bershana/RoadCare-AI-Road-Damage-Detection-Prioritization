@@ -1,4 +1,4 @@
-"""Download a stratified, reproducible sample (or larger subset) of RDD2022 from Hugging Face."""
+"""Download a country-balanced, class-stratified, reproducible subset of RDD2022 from Hugging Face."""
 
 from __future__ import annotations
 
@@ -67,55 +67,81 @@ def download_file(url: str, dest: Path) -> None:
     dest.write_bytes(resp.content)
 
 
+def _fetch_shard_entries(split: str, shard: str) -> list[tuple[str, dict]]:
+    url = f"{HF_BASE}/images/{split}/{shard}/metadata.jsonl"
+    logger.info("Fetching metadata: %s/%s", split, shard)
+    raw = fetch_text(url)
+    return [(shard, json.loads(line)) for line in raw.splitlines() if line.strip()]
+
+
 def collect_stratified_entries(split: str, target_count: int, seed: int) -> list[tuple[str, dict]]:
-    entries: list[tuple[str, dict]] = []
+    """Collect entries balanced across all countries and stratified across damage classes.
+
+    Reads every shard in the split so country-grouped shards (e.g., Czech Republic in
+    train/shard_001) are never omitted regardless of target_count.
+    """
     shards_to_read = SPLIT_SHARDS[split]
-    if split == "train" and target_count <= 500:
-        shards_to_read = ["shard_000", "shard_002", "shard_005", "shard_008"]
+    entries: list[tuple[str, dict]] = []
+    with ThreadPoolExecutor(max_workers=min(4, len(shards_to_read))) as pool:
+        for shard_entries in pool.map(lambda s: _fetch_shard_entries(split, s), shards_to_read):
+            entries.extend(shard_entries)
 
-    for shard in shards_to_read:
-        url = f"{HF_BASE}/images/{split}/{shard}/metadata.jsonl"
-        logger.info("Fetching metadata: %s/%s", split, shard)
-        raw = fetch_text(url)
-        for line in raw.splitlines():
-            if not line.strip():
-                continue
-            entries.append((shard, json.loads(line)))
-
-    buckets: dict[str, list[tuple[str, dict]]] = defaultdict(list)
+    # Two-level bucketing: country -> damage category (rarest priority first)
+    by_country: dict[str, dict[str, list[tuple[str, dict]]]] = defaultdict(lambda: defaultdict(list))
     for shard, row in entries:
         cats = row.get("objects", {}).get("category", [])
         country = row.get("country", "Unknown")
         if not cats:
-            key = f"{country}__clean"
+            cat_key = "clean"
         elif "pothole" in cats:
-            key = f"{country}__pothole"
+            cat_key = "pothole"
         elif "alligator_crack" in cats:
-            key = f"{country}__alligator"
+            cat_key = "alligator"
         elif "transverse_crack" in cats:
-            key = f"{country}__transverse"
+            cat_key = "transverse"
         else:
-            key = f"{country}__longitudinal"
-        buckets[key].append((shard, row))
+            cat_key = "longitudinal"
+        by_country[country][cat_key].append((shard, row))
 
     rng = random.Random(seed)
-    for key in buckets:
-        rng.shuffle(buckets[key])
+    countries = sorted(by_country.keys())
+    cat_order = ["pothole", "alligator", "transverse", "longitudinal", "clean"]
 
+    country_queues: dict[str, list[tuple[str, dict]]] = {}
+    for country in countries:
+        for cat_key in by_country[country]:
+            rng.shuffle(by_country[country][cat_key])
+
+        # Interleave categories within each country so every country contributes diverse damage & clean samples
+        queue: list[tuple[str, dict]] = []
+        idx = 0
+        while True:
+            added = False
+            for cat_key in cat_order:
+                bucket = by_country[country].get(cat_key, [])
+                if idx < len(bucket):
+                    queue.append(bucket[idx])
+                    added = True
+            if not added:
+                break
+            idx += 1
+        country_queues[country] = queue
+
+    # Round-robin across countries to guarantee every country has balanced representation
     selected: list[tuple[str, dict]] = []
-    bucket_keys = sorted(buckets.keys())
-    idx = 0
+    country_idx = 0
     while len(selected) < target_count:
         added_any = False
-        for key in bucket_keys:
+        for country in countries:
             if len(selected) >= target_count:
                 break
-            if idx < len(buckets[key]):
-                selected.append(buckets[key][idx])
+            q = country_queues[country]
+            if country_idx < len(q):
+                selected.append(q[country_idx])
                 added_any = True
         if not added_any:
             break
-        idx += 1
+        country_idx += 1
 
     return selected
 
@@ -174,6 +200,9 @@ def main() -> None:
     parser.add_argument("--raw-dir", type=Path, default=RAW_DATA_DIR)
     parser.add_argument("--processed-dir", type=Path, default=PROCESSED_DATA_DIR)
     parser.add_argument("--test-only", action="store_true", help="Download only held-out test split for benchmarking.")
+    parser.add_argument("--no-samples", action="store_true", help="Skip updating data/samples from test split.")
+    parser.add_argument("--cleanup-raw", action="store_true", help="Remove raw download cache after preparation.")
+    parser.add_argument("--dedup-hamming", type=int, default=3, help="Perceptual dHash Hamming threshold for near-duplicate removal.")
     args = parser.parse_args()
 
     if args.test_only:
@@ -200,8 +229,12 @@ def main() -> None:
         output_dir=args.processed_dir,
         seed=args.seed,
         preserve_existing_splits=True,
+        dedup_hamming_threshold=args.dedup_hamming,
     )
-    copy_streamlit_samples(args.processed_dir, SAMPLE_DATA_DIR, max_samples=8)
+    if not args.no_samples:
+        copy_streamlit_samples(args.processed_dir, SAMPLE_DATA_DIR, max_samples=8)
+    if args.cleanup_raw:
+        shutil.rmtree(args.raw_dir, ignore_errors=True)
     print(json.dumps(report, indent=2))
 
 

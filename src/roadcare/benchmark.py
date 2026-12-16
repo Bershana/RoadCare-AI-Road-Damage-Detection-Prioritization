@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 import logging
 from pathlib import Path
@@ -20,7 +21,7 @@ from roadcare.config import (
     PrioritizationConfig,
 )
 from roadcare.evaluate import load_ground_truth_xyxy, match_predictions_to_ground_truth
-from roadcare.inference import run_inference
+from roadcare.inference import get_model_metadata, run_inference
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("roadcare.benchmark")
@@ -151,6 +152,7 @@ def run_benchmark(
                 "gt_boxes": len(gt),
                 "num_detections": len(inf.detections),
                 "confirmed_detections": inf.decision.confirmed_count,
+                "above_threshold_detections": inf.decision.above_threshold_count,
                 "uncertain_detections": inf.decision.uncertain_count,
                 "priority": inf.decision.priority,
                 "human_verification_required": inf.decision.human_verification_required,
@@ -165,6 +167,9 @@ def run_benchmark(
         )
 
     summary = compute_workflow_metrics(rows, timing)
+    meta = get_model_metadata(checkpoint_path)
+    summary["benchmark_timestamp_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    summary["model_version_sha256"] = meta.get("version_tag")
     summary["prioritization_thresholds"] = {
         "uncertain_low_threshold": cfg.uncertain_low_threshold,
         "confirm_threshold": cfg.confirm_threshold,

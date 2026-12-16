@@ -209,7 +209,14 @@ process.on('SIGTERM', shutdown);
 function sendBootstrappingResponse(req: http.IncomingMessage, res: http.ServerResponse): void {
   if (res.headersSent || res.writableEnded) return;
   const reqPath = req.url ?? '/';
-  if (reqPath.startsWith('/_stcore/')) {
+  if (
+    reqPath.startsWith('/_stcore/') ||
+    reqPath.startsWith('/media/') ||
+    reqPath.startsWith('/static/') ||
+    reqPath.startsWith('/component/') ||
+    reqPath.startsWith('/app/static/') ||
+    reqPath === '/favicon.ico'
+  ) {
     res.writeHead(503, {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',

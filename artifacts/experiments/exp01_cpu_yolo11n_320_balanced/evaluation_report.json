@@ -1,0 +1,435 @@
+{
+  "evaluation_protocol": "Untruncated mAP@50/50-95 (conf=0.001) + validation-calibrated operating threshold (P/R/F1/Confusion/Errors)",
+  "checkpoint": "/app/applet/artifacts/experiments/exp01_cpu_yolo11n_320_balanced/best.pt",
+  "imgsz": 320,
+  "iou_match_threshold": 0.5,
+  "validation_threshold_selection": {
+    "optimize_for": "f1",
+    "min_precision_constraint": 0.0,
+    "selected_confidence_threshold": 0.03,
+    "val_map50": 0.0571,
+    "val_map50_95": 0.0245,
+    "val_at_selected_threshold": {
+      "overall": {
+        "tp": 11,
+        "fp": 443,
+        "fn": 114,
+        "support": 125,
+        "precision": 0.0242,
+        "recall": 0.088,
+        "f1": 0.038,
+        "f2": 0.0577
+      },
+      "per_class": {
+        "longitudinal_crack": {
+          "code": "D00",
+          "tp": 6,
+          "fp": 203,
+          "fn": 47,
+          "support": 53,
+          "precision": 0.0287,
+          "recall": 0.1132,
+          "f1": 0.0458,
+          "f2": 0.0713,
+          "ap50": 0.0197
+        },
+        "transverse_crack": {
+          "code": "D10",
+          "tp": 0,
+          "fp": 0,
+          "fn": 41,
+          "support": 41,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "f2": 0.0,
+          "ap50": 0.0
+        },
+        "alligator_crack": {
+          "code": "D20",
+          "tp": 3,
+          "fp": 39,
+          "fn": 22,
+          "support": 25,
+          "precision": 0.0714,
+          "recall": 0.12,
+          "f1": 0.0896,
+          "f2": 0.1056,
+          "ap50": 0.0319
+        },
+        "pothole": {
+          "code": "D40",
+          "tp": 2,
+          "fp": 201,
+          "fn": 4,
+          "support": 6,
+          "precision": 0.0099,
+          "recall": 0.3333,
+          "f1": 0.0191,
+          "f2": 0.0441,
+          "ap50": 0.1767
+        }
+      }
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.01,
+        "precision": 0.0137,
+        "recall": 0.216,
+        "f1": 0.0258,
+        "f2": 0.0547,
+        "tp": 27,
+        "fp": 1941,
+        "fn": 98
+      },
+      {
+        "threshold": 0.03,
+        "precision": 0.0242,
+        "recall": 0.088,
+        "f1": 0.038,
+        "f2": 0.0577,
+        "tp": 11,
+        "fp": 443,
+        "fn": 114
+      },
+      {
+        "threshold": 0.05,
+        "precision": 0.0294,
+        "recall": 0.048,
+        "f1": 0.0365,
+        "f2": 0.0426,
+        "tp": 6,
+        "fp": 198,
+        "fn": 119
+      },
+      {
+        "threshold": 0.08,
+        "precision": 0.0294,
+        "recall": 0.024,
+        "f1": 0.0264,
+        "f2": 0.0249,
+        "tp": 3,
+        "fp": 99,
+        "fn": 122
+      },
+      {
+        "threshold": 0.1,
+        "precision": 0.0141,
+        "recall": 0.008,
+        "f1": 0.0102,
+        "f2": 0.0088,
+        "tp": 1,
+        "fp": 70,
+        "fn": 124
+      },
+      {
+        "threshold": 0.12,
+        "precision": 0.0196,
+        "recall": 0.008,
+        "f1": 0.0114,
+        "f2": 0.0091,
+        "tp": 1,
+        "fp": 50,
+        "fn": 124
+      },
+      {
+        "threshold": 0.15,
+        "precision": 0.0238,
+        "recall": 0.008,
+        "f1": 0.012,
+        "f2": 0.0092,
+        "tp": 1,
+        "fp": 41,
+        "fn": 124
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.0333,
+        "recall": 0.008,
+        "f1": 0.0129,
+        "f2": 0.0094,
+        "tp": 1,
+        "fp": 29,
+        "fn": 124
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.05,
+        "recall": 0.008,
+        "f1": 0.0138,
+        "f2": 0.0096,
+        "tp": 1,
+        "fp": 19,
+        "fn": 124
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.0625,
+        "recall": 0.008,
+        "f1": 0.0142,
+        "f2": 0.0097,
+        "tp": 1,
+        "fp": 15,
+        "fn": 124
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.0833,
+        "recall": 0.008,
+        "f1": 0.0146,
+        "f2": 0.0098,
+        "tp": 1,
+        "fp": 11,
+        "fn": 124
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.0909,
+        "recall": 0.008,
+        "f1": 0.0147,
+        "f2": 0.0098,
+        "tp": 1,
+        "fp": 10,
+        "fn": 124
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.125,
+        "recall": 0.008,
+        "f1": 0.015,
+        "f2": 0.0098,
+        "tp": 1,
+        "fp": 7,
+        "fn": 124
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.1429,
+        "recall": 0.008,
+        "f1": 0.0152,
+        "f2": 0.0099,
+        "tp": 1,
+        "fp": 6,
+        "fn": 124
+      }
+    ]
+  },
+  "held_out_test_metrics": {
+    "num_test_images": 60,
+    "ultralytics_map50": 0.0038,
+    "ultralytics_map50_95": 0.0009,
+    "ultralytics_mean_precision": 0.2589,
+    "ultralytics_mean_recall": 0.1297,
+    "at_selected_threshold": {
+      "overall": {
+        "tp": 6,
+        "fp": 449,
+        "fn": 147,
+        "support": 153,
+        "precision": 0.0132,
+        "recall": 0.0392,
+        "f1": 0.0197,
+        "f2": 0.0281
+      },
+      "per_class": {
+        "longitudinal_crack": {
+          "code": "D00",
+          "tp": 4,
+          "fp": 202,
+          "fn": 92,
+          "support": 96,
+          "precision": 0.0194,
+          "recall": 0.0417,
+          "f1": 0.0265,
+          "f2": 0.0339,
+          "ap50": 0.0026,
+          "ap50_95": 0.0008
+        },
+        "transverse_crack": {
+          "code": "D10",
+          "tp": 0,
+          "fp": 0,
+          "fn": 29,
+          "support": 29,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "f2": 0.0,
+          "ap50": 0.0004,
+          "ap50_95": 0.0001
+        },
+        "alligator_crack": {
+          "code": "D20",
+          "tp": 1,
+          "fp": 45,
+          "fn": 17,
+          "support": 18,
+          "precision": 0.0217,
+          "recall": 0.0556,
+          "f1": 0.0312,
+          "f2": 0.0424,
+          "ap50": 0.0083,
+          "ap50_95": 0.0019
+        },
+        "pothole": {
+          "code": "D40",
+          "tp": 1,
+          "fp": 202,
+          "fn": 9,
+          "support": 10,
+          "precision": 0.0049,
+          "recall": 0.1,
+          "f1": 0.0094,
+          "f2": 0.0206,
+          "ap50": 0.0038,
+          "ap50_95": 0.0008
+        }
+      }
+    }
+  },
+  "val_vs_test_comparison": {
+    "validation": {
+      "num_images": 60,
+      "map50_untruncated": 0.0571,
+      "map50_95_untruncated": 0.0245,
+      "tp": 11,
+      "fp": 443,
+      "fn": 114,
+      "support": 125,
+      "precision": 0.0242,
+      "recall": 0.088,
+      "f1": 0.038,
+      "f2": 0.0577
+    },
+    "test": {
+      "num_images": 60,
+      "map50_untruncated": 0.0038,
+      "map50_95_untruncated": 0.0009,
+      "tp": 6,
+      "fp": 449,
+      "fn": 147,
+      "support": 153,
+      "precision": 0.0132,
+      "recall": 0.0392,
+      "f1": 0.0197,
+      "f2": 0.0281
+    },
+    "generalization_gap_val_minus_test": {
+      "map50_delta": 0.0533,
+      "f1_delta": 0.0183
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "D00 (longitudinal_crack)",
+      "D10 (transverse_crack)",
+      "D20 (alligator_crack)",
+      "D40 (pothole)",
+      "Background"
+    ],
+    "matrix": [
+      [
+        4,
+        0,
+        0,
+        0,
+        92
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        28
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        15
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        9
+      ],
+      [
+        201,
+        0,
+        44,
+        201,
+        0
+      ]
+    ]
+  },
+  "error_analysis": {
+    "false_positive_analysis": {
+      "total_fp": 449,
+      "mean_fp_confidence": 0.0769,
+      "max_fp_confidence": 0.9122,
+      "root_causes": {
+        "background_hallucination": 416,
+        "localization_iou_lt_0_5": 30,
+        "class_confusion": 3,
+        "duplicate_box": 0
+      },
+      "by_class": {
+        "longitudinal_crack": 202,
+        "transverse_crack": 0,
+        "alligator_crack": 45,
+        "pothole": 202
+      }
+    },
+    "false_negative_analysis": {
+      "total_fn": 147,
+      "root_causes": {
+        "completely_missed": 120,
+        "suppressed_below_conf_threshold": 11,
+        "poor_localization_iou_lt_0_5": 16
+      },
+      "by_class": {
+        "longitudinal_crack": 92,
+        "transverse_crack": 29,
+        "alligator_crack": 17,
+        "pothole": 9
+      },
+      "by_box_scale": {
+        "small_lt_1pct": 87,
+        "medium_1_to_5pct": 47,
+        "large_gt_5pct": 13
+      }
+    }
+  },
+  "iou_sensitivity": [
+    {
+      "iou_threshold": 0.3,
+      "precision": 0.0352,
+      "recall": 0.1046,
+      "f1": 0.0526,
+      "tp": 16,
+      "fp": 439,
+      "fn": 137
+    },
+    {
+      "iou_threshold": 0.5,
+      "precision": 0.0132,
+      "recall": 0.0392,
+      "f1": 0.0197,
+      "tp": 6,
+      "fp": 449,
+      "fn": 147
+    },
+    {
+      "iou_threshold": 0.75,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 455,
+      "fn": 153
+    }
+  ]
+}
