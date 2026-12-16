@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
+
+os.environ.setdefault("OMP_NUM_THREADS", "2")
+os.environ.setdefault("MKL_NUM_THREADS", "2")
+os.environ.setdefault("TORCH_NUM_THREADS", "2")
 
 import cv2
 import numpy as np
@@ -210,13 +215,13 @@ def main() -> None:
                     st.image(
                         cv2.cvtColor(orig_vis, cv2.COLOR_BGR2RGB),
                         caption="Input Image" + (" (with Green GT Boxes)" if show_gt and gt_lbl_path else ""),
-                        use_container_width=True,
+                        width="stretch",
                     )
                 with c_pred:
                     st.image(
                         cv2.cvtColor(result.annotated_bgr, cv2.COLOR_BGR2RGB),
                         caption="AI Detections (Dashed Amber = Needs Human Verification)",
-                        use_container_width=True,
+                        width="stretch",
                     )
 
                 if result.detections:
@@ -234,7 +239,7 @@ def main() -> None:
                             for d in result.detections
                         ]
                     )
-                    st.dataframe(det_df, use_container_width=True, hide_index=True)
+                    st.dataframe(det_df, width="stretch", hide_index=True)
                 else:
                     st.caption("No damage boxes detected above the selected confidence floor.")
                 st.divider()
@@ -322,7 +327,7 @@ def main() -> None:
             st.bar_chart(chart_df)
 
             with st.expander("Per-Image Benchmark Measurements"):
-                st.dataframe(pd.DataFrame(updated_rows), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(updated_rows), width="stretch", hide_index=True)
         else:
             st.info("No benchmark report found yet. Click the button above to run the held-out test benchmark.")
 
@@ -357,18 +362,18 @@ def main() -> None:
                         "AP@50-95": vals.get("ap50_95", 0.0),
                     }
                 )
-            st.dataframe(pd.DataFrame(per_class_rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(per_class_rows), width="stretch", hide_index=True)
 
             p_col1, p_col2 = st.columns(2)
             curves_png = EVAL_DIR / "training_curves.png"
             sweep_png = EVAL_DIR / "threshold_sweep.png"
             per_cls_png = EVAL_DIR / "per_class_metrics.png"
             if curves_png.exists():
-                p_col1.image(str(curves_png), caption="Training & Validation Curves", use_container_width=True)
+                p_col1.image(str(curves_png), caption="Training & Validation Curves", width="stretch")
             if sweep_png.exists():
-                p_col2.image(str(sweep_png), caption="Validation Confidence Threshold Selection", use_container_width=True)
+                p_col2.image(str(sweep_png), caption="Validation Confidence Threshold Selection", width="stretch")
             if per_cls_png.exists():
-                st.image(str(per_cls_png), caption="Held-Out Test Per-Class Metrics", use_container_width=False)
+                st.image(str(per_cls_png), caption="Held-Out Test Per-Class Metrics", width="content")
         else:
             st.info("Run `python -m roadcare.evaluate` to populate held-out test metrics.")
 
@@ -392,7 +397,7 @@ def main() -> None:
                         **sinfo["class_distribution"],
                     }
                 )
-            st.dataframe(pd.DataFrame(split_rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(split_rows), width="stretch", hide_index=True)
             for lim in dataset_report.get("limitations", []):
                 st.markdown(f"- {lim}")
         st.markdown(
